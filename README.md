@@ -4,7 +4,29 @@ Aplikasi website sederhana berbasis Vue.js untuk pengelolaan stok bahan ajar, in
 
 ## Hasil Tampilan
 
-![Hasil aplikasi SITTA Bahan Ajar UT](assets/img/hasil-aplikasi.png)
+### Halaman Stok Bahan Ajar
+
+Menampilkan data stok, form tambah/update stok, status stok, dan tabel bahan ajar.
+
+![Halaman stok bahan ajar](assets/img/ss-01-stok.png)
+
+### Filter Stok Aktif
+
+Contoh filter UT-Daerah, filter stok menipis, dependent option kategori, dan hasil tabel setelah filter.
+
+![Filter stok aktif](assets/img/ss-02-filter-stok.png)
+
+### Form Input Delivery Order
+
+Menampilkan nomor DO otomatis, input mahasiswa, ekspedisi, pilihan paket, detail isi paket, dan total harga.
+
+![Form input delivery order](assets/img/ss-03-order-form.png)
+
+### Tracking Delivery Order
+
+Menampilkan pencarian DO, detail pengiriman, paket bahan ajar, total harga, dan progress perjalanan.
+
+![Tracking delivery order](assets/img/ss-04-tracking.png)
 
 ## Fitur
 
@@ -68,7 +90,7 @@ Jalankan aplikasi lewat local server, jangan langsung double-click `index.html`,
 Masuk ke folder proyek:
 
 ```powershell
-cd C:\Users\Ilham\Documents\GitHub\STSI4209.297-tugas3
+cd STSI4209.297-tugas3
 ```
 
 Jalankan server lokal dengan Node.js:
