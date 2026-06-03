@@ -1,0 +1,10 @@
+<div v-if="visible" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-panel">
+    <h2>{{ title }}</h2>
+    <p>{{ message }}</p>
+    <div class="modal-actions">
+      <button type="button" class="btn ghost" @click="$emit('cancel')">{{ cancelLabel }}</button>
+      <button type="button" class="btn danger" @click="$emit('confirm')">{{ confirmLabel }}</button>
+    </div>
+  </div>
+</div>

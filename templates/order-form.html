@@ -1,0 +1,71 @@
+<section class="order-layout">
+  <div class="panel form-panel wide-form">
+    <div class="section-heading">
+      <p class="eyebrow">Input Delivery Order</p>
+      <h2>Order Bahan Ajar Baru</h2>
+    </div>
+
+    <div class="generated-number">
+      <span>Nomor DO otomatis</span>
+      <strong>{{ nextNomor }}</strong>
+    </div>
+
+    <form class="stack-form" @submit.prevent="submitOrder">
+      <div class="form-row">
+        <label>
+          <span>NIM</span>
+          <input v-model.trim="form.nim" placeholder="NIM mahasiswa">
+          <small v-if="errors.nim">{{ errors.nim }}</small>
+        </label>
+        <label>
+          <span>Nama</span>
+          <input v-model.trim="form.nama" placeholder="Nama mahasiswa">
+          <small v-if="errors.nama">{{ errors.nama }}</small>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          <span>Ekspedisi</span>
+          <select v-model="form.ekspedisi">
+            <option value="">Pilih ekspedisi</option>
+            <option v-for="item in pengirimanList" :key="item.kode" :value="'JNE ' + (item.kode === 'REG' ? 'Regular' : 'Express')">
+              JNE {{ item.kode === 'REG' ? 'Regular' : 'Express' }}
+            </option>
+          </select>
+          <small v-if="errors.ekspedisi">{{ errors.ekspedisi }}</small>
+        </label>
+        <label>
+          <span>Tanggal Kirim</span>
+          <input type="date" v-model="form.tanggalKirim">
+          <small v-if="errors.tanggalKirim">{{ errors.tanggalKirim }}</small>
+        </label>
+      </div>
+      <label>
+        <span>Paket Bahan Ajar</span>
+        <select v-model="form.paket">
+          <option value="">Pilih paket</option>
+          <option v-for="paket in paketList" :key="paket.kode" :value="paket.kode">
+            {{ paket.kode }} - {{ paket.nama }}
+          </option>
+        </select>
+        <small v-if="errors.paket">{{ errors.paket }}</small>
+      </label>
+
+      <div v-if="selectedPackage" class="package-preview">
+        <div>
+          <span>{{ selectedPackage.kode }}</span>
+          <strong>{{ selectedPackage.nama }}</strong>
+        </div>
+        <ul>
+          <li v-for="kode in selectedPackage.isi" :key="kode">{{ kode }}</li>
+        </ul>
+        <p>Total: <strong>{{ totalHarga | rupiah }}</strong></p>
+      </div>
+
+      <div class="action-row">
+        <button type="submit" class="btn primary">Simpan Delivery Order</button>
+        <p v-if="savedMessage" class="success-message">{{ savedMessage }}</p>
+      </div>
+    </form>
+  </div>
+</section>

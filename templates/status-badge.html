@@ -1,0 +1,13 @@
+<span
+  class="status-wrap"
+  @mouseenter="hover = true"
+  @mouseleave="hover = false"
+  @focusin="hover = true"
+  @focusout="hover = false"
+  tabindex="0">
+  <span class="status-badge" :class="toneClass">
+    <span class="status-symbol">{{ symbol }}</span>
+    <span v-text="status"></span>
+  </span>
+  <span v-show="hover && catatan" class="tooltip" v-html="catatan"></span>
+</span>

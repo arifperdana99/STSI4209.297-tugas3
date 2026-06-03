@@ -1,0 +1,85 @@
+<section class="tracking-layout">
+  <div class="panel">
+    <div class="section-heading">
+      <p class="eyebrow">Tracking</p>
+      <h2>Cari Delivery Order</h2>
+    </div>
+
+    <div class="search-box">
+      <div class="segmented">
+        <button type="button" :class="{ active: searchMode === 'nomor' }" @click="searchMode = 'nomor'">Nomor DO</button>
+        <button type="button" :class="{ active: searchMode === 'nim' }" @click="searchMode = 'nim'">NIM</button>
+      </div>
+      <input
+        v-model.trim="searchQuery"
+        @keyup.enter="submitSearch"
+        @keyup.esc="clearSearch"
+        :placeholder="searchMode === 'nomor' ? 'Contoh: DO2025-0001' : 'Contoh: 123456789'">
+      <p class="notice">{{ searchHint }}</p>
+    </div>
+
+    <div class="result-list">
+      <button
+        v-for="item in results"
+        :key="item.nomor"
+        type="button"
+        class="result-item"
+        :class="{ active: selectedOrder && selectedOrder.nomor === item.nomor }"
+        @click="chooseOrder(item.nomor)">
+        <span>{{ item.nomor }}</span>
+        <strong>{{ item.nama }}</strong>
+        <small>{{ item.nim }}</small>
+      </button>
+      <p v-if="results.length === 0" class="empty-state compact">Data delivery order tidak ditemukan.</p>
+    </div>
+  </div>
+
+  <div class="panel detail-panel" v-if="selectedOrder">
+    <div class="section-heading">
+      <p class="eyebrow">Detail DO</p>
+      <h2>{{ selectedOrder.nomor }}</h2>
+    </div>
+
+    <dl class="meta-grid">
+      <template v-for="(value, name) in selectedMeta">
+        <dt :key="name + '-label'">{{ name }}</dt>
+        <dd :key="name">{{ value }}</dd>
+      </template>
+      <dt>Tanggal Kirim</dt>
+      <dd>{{ selectedOrder.tanggalKirim | tanggalPanjang }}</dd>
+      <dt>Total Harga</dt>
+      <dd>{{ selectedOrder.total | rupiah }}</dd>
+      <dt>Paket</dt>
+      <dd>
+        <strong>{{ selectedOrder.paket }}</strong>
+        <span v-if="selectedPackage"> - {{ selectedPackage.nama }}</span>
+      </dd>
+    </dl>
+
+    <div v-if="selectedPackage" class="package-detail">
+      <p>Isi Paket</p>
+      <ul>
+        <li v-for="kode in selectedPackage.isi" :key="kode">{{ kode }}</li>
+      </ul>
+    </div>
+
+    <div class="timeline">
+      <h3>Progress Perjalanan</h3>
+      <ol>
+        <li v-for="(step, index) in selectedOrder.perjalanan" :key="index">
+          <time>{{ step.waktu }}</time>
+          <span>{{ step.keterangan }}</span>
+        </li>
+      </ol>
+    </div>
+
+    <form class="progress-form" @submit.prevent="addProgress">
+      <label>
+        <span>Tambah Keterangan Progress</span>
+        <input v-model.trim="progressText" placeholder="Contoh: Paket tiba di gudang kota tujuan">
+        <small v-if="progressError">{{ progressError }}</small>
+      </label>
+      <button type="submit" class="btn primary">Tambah Progress</button>
+    </form>
+  </div>
+</section>

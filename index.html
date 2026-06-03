@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SITTA Bahan Ajar UT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell" v-cloak>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Universitas Terbuka</p>
+        <h1>SITTA Bahan Ajar</h1>
+        <p class="subtitle">Pengelolaan stok, pemesanan, dan tracking delivery order bahan ajar.</p>
+      </div>
+      <div class="summary-strip" v-if="ready">
+        <div>
+          <span>{{ stock.length }}</span>
+          <small>Item stok</small>
+        </div>
+        <div>
+          <span>{{ stockAlertCount }}</span>
+          <small>Perlu reorder</small>
+        </div>
+        <div>
+          <span>{{ tracking.length }}</span>
+          <small>Delivery order</small>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <button type="button" :class="{ active: tab === 'stok' }" @click="tab = 'stok'">Stok Bahan Ajar</button>
+      <button type="button" :class="{ active: tab === 'tracking' }" @click="tab = 'tracking'">Tracking DO</button>
+      <button type="button" :class="{ active: tab === 'order' }" @click="tab = 'order'">Input Order</button>
+    </nav>
+
+    <main>
+      <section v-if="loading" class="empty-state">Memuat data bahan ajar...</section>
+      <section v-else-if="error" class="empty-state error-state">{{ error }}</section>
+
+      <template v-else>
+        <ba-stock-table
+          v-show="tab === 'stok'"
+          :stock="stock"
+          :upbjj-list="upbjjList"
+          :kategori-list="kategoriList"
+          @create-stock="createStock"
+          @update-stock="updateStock"
+          @delete-stock="deleteStock">
+        </ba-stock-table>
+
+        <do-tracking
+          v-show="tab === 'tracking'"
+          :tracking="tracking"
+          :paket-list="paketList"
+          @add-progress="addProgress">
+        </do-tracking>
+
+        <order-form
+          v-show="tab === 'order'"
+          :tracking="tracking"
+          :paket-list="paketList"
+          :pengiriman-list="pengirimanList"
+          @add-order="addOrder">
+        </order-form>
+      </template>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/components/status-badge.js"></script>
+  <script src="js/components/app-modal.js"></script>
+  <script src="js/components/stock-table.js"></script>
+  <script src="js/components/do-tracking.js"></script>
+  <script src="js/components/order-form.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
