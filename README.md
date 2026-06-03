@@ -74,7 +74,7 @@ cd C:\Users\Ilham\Documents\GitHub\STSI4209.297-tugas3
 Jalankan server lokal dengan Node.js:
 
 ```powershell
-node -e "const http=require('http'),fs=require('fs'),path=require('path');const root=process.cwd();const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};http.createServer((req,res)=>{const u=new URL(req.url,'http://localhost');const rel=u.pathname==='/'?'index.html':u.pathname.slice(1);const file=path.resolve(root,rel);fs.readFile(file,(e,d)=>{if(e){res.writeHead(404);return res.end('Not found')}res.writeHead(200,{'Content-Type':types[path.extname(file)]||'text/plain'});res.end(d)})}).listen(8000,()=>console.log('Buka http://localhost:8000'))"
+node server.js
 ```
 
 Buka browser:
